@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CS2 Aimbot Stream</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #000; }
+        #video-feed { max-width: 100%; max-height: 100%; }
+    </style>
+</head>
+<body>
+    <img id="video-feed" src="" alt="Video Feed">
+    <script>
+        var socket = io.connect('http://' + document.domain + ':' + location.port);
+        socket.on('connect', function() {
+            console.log('Connected to server');
+        });
+        socket.on('video_frame', function(data) {
+            document.getElementById('video-feed').src = 'data:image/jpeg;base64,' + data.image;
+        });
+    </script>
+</body>
+</html>
