@@ -24,4 +24,14 @@ def get_enemy_detections(detections, scale_x, scale_y, player_team):
                         heads.append(box_orig)
                     elif label == 'ct_body':
                         bodies.append(box_orig)
+                elif label in ['t_head', 't_body', 'ct_head', 'ct_body']:
+                    if label == 't_head':
+                        heads.append(box_orig)
+                    elif label == 't_body':
+                        bodies.append(box_orig)
+                    elif label == 'ct_head':
+                        heads.append(box_orig)
+                    elif label == 'ct_body':
+                        bodies.append(box_orig)
+
     return heads, bodies
